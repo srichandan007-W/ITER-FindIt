@@ -1,0 +1,6 @@
+{
+  "name": "ITER FindIt",
+  "description": "Campus-exclusive lost-and-found platform helping ITER students in Bhubaneswar report, match, verify, and recover lost belongings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
