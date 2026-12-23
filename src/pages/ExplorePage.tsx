@@ -48,7 +48,7 @@ export default function ExplorePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
       <PageHeader
-        eyebrow="Campus Directory · Demo Data"
+        eyebrow="Campus Directory"
         title="Explore lost & found reports"
         description="Search campus listings by keyword, category, location, or date. Contact details remain hidden to protect student privacy."
         action={

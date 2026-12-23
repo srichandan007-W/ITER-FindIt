@@ -6,6 +6,8 @@ import { AuthProvider } from './context/AuthContext';
 import { AppDataProvider } from './context/AppDataContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
+import { MobileBottomNav } from './components/layout/MobileBottomNav';
+import { CustomCursor } from './components/ui/CustomCursor';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { LoadingSkeletonGrid } from './components/ui/LoadingSkeleton';
 
@@ -52,7 +54,7 @@ export default function App() {
         <AppDataProvider>
           <BrowserRouter>
             <ScrollToTop />
-            <div className="flex min-h-screen flex-col bg-[#F7F8F6] text-[#17212B]">
+            <div className="flex min-h-screen flex-col bg-[#F7F8F6] pb-16 text-[#17212B] md:pb-0">
               <Navbar />
               <main className="flex-1">
                 <Suspense fallback={<RouteFallback />}>
@@ -151,7 +153,9 @@ export default function App() {
                 </Suspense>
               </main>
               <Footer />
+              <MobileBottomNav />
             </div>
+            <CustomCursor />
             <Toaster
               position="bottom-right"
               toastOptions={{

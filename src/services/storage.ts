@@ -4,7 +4,7 @@
  * Replace this layer with Flask REST API calls when the backend is ready.
  */
 
-const PREFIX = 'iter_findit_v2_';
+const PREFIX = 'iter_findit_v3_';
 
 export function readStorage<T>(key: string, fallback: T): T {
   try {

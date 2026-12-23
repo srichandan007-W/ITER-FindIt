@@ -6,7 +6,7 @@ const ITEMS_KEY = 'items';
 
 function loadItems(): ItemReport[] {
   const stored = readStorage<ItemReport[] | null>(ITEMS_KEY, null);
-  if (!stored || stored.length === 0) {
+  if (stored === null) {
     writeStorage(ITEMS_KEY, INITIAL_ITEMS);
     return INITIAL_ITEMS;
   }

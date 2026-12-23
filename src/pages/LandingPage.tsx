@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
@@ -6,10 +7,17 @@ import {
   ShieldCheck,
   Users,
   CheckSquare,
+  PackageOpen,
 } from 'lucide-react';
-import { HERO_IMAGE } from '../data/mockData';
 import { useAppData } from '../context/AppDataContext';
 import { ItemCard } from '../components/items/ItemCard';
+import { EmptyState } from '../components/ui/EmptyState';
+
+const CampusLostFoundScene = lazy(() =>
+  import('../components/three/CampusLostFoundScene').then((m) => ({
+    default: m.CampusLostFoundScene,
+  }))
+);
 
 const HOW_IT_WORKS_STEPS = [
   {
@@ -79,38 +87,56 @@ export default function LandingPage() {
 
   return (
     <div className="bg-[#F7F8F6]">
-      {/* Editorial Hero Split */}
-      <section className="border-b border-[#DCE2E6] bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+      {/* Seamless Open-Canvas Editorial Hero with Floating 3D Objects */}
+      <section
+        className="relative overflow-hidden border-b border-[#E3E8EC] bg-[#FCFCFB]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(23,33,43,0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(23,33,43,0.032) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      >
+        <div className="relative mx-auto grid min-h-[560px] max-w-7xl grid-cols-1 items-center gap-4 px-4 pt-10 pb-8 sm:px-6 md:pt-14 lg:min-h-[640px] lg:grid-cols-12 lg:gap-0 lg:px-8 lg:py-0">
+          {/* Left Editorial Typography Column */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-center lg:col-span-6"
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 flex flex-col justify-center lg:col-span-5 lg:py-16"
           >
-            <p className="text-sm font-medium text-[#2457A7]">
-              ITER, Bhubaneswar · Campus Lost &amp; Found
-            </p>
-            <h1 className="mt-4 font-display text-[clamp(2.35rem,4.4vw,3.65rem)] font-bold leading-[1.08] tracking-tight text-[#17212B]">
-              Lost something?
+            <div className="flex items-center gap-3 text-[11px] font-medium tracking-[0.14em] text-[#66717D] uppercase">
+              <span className="h-px w-6 bg-[#9BA5B0]" aria-hidden="true" />
+              <span>Campus Lost &amp; Found · ITER, Bhubaneswar</span>
+            </div>
+
+            <h1 className="mt-5 font-display text-[clamp(2.85rem,5.4vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#141E28]">
+              Lost
               <br />
-              Let&apos;s FindIt.
+              something<span className="text-[#C84A42]">?</span>
+              <br />
+              Let&apos;s <span className="text-[#1F54AE]">FindIt.</span>
             </h1>
-            <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-[#525E69]">
-              The campus-wide lost-and-found platform helping ITER students reconnect with
-              their belongings.
+
+            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[#525E69] sm:text-[17px]">
+              A smarter way for ITER students to reconnect with their belongings.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Link to="/report/lost" className="btn-primary !px-5 !py-3">
-                Report Lost Item
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                to="/report/lost"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] bg-[#C84A42] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B23E37] whitespace-nowrap"
+              >
+                Report Lost
               </Link>
-              <Link to="/report/found" className="btn-secondary !px-5 !py-3">
-                Report Found Item
+              <Link
+                to="/report/found"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] bg-[#27866A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1F6F57] whitespace-nowrap"
+              >
+                Report Found
               </Link>
               <Link
                 to="/explore"
-                className="inline-flex items-center justify-center gap-1.5 px-2 py-2.5 text-sm font-medium text-[#2457A7] hover:text-[#1B4383] transition-colors whitespace-nowrap sm:justify-start"
+                className="ml-1 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#17212B] underline decoration-[#17212B]/40 underline-offset-4 transition-colors hover:text-[#1F54AE] hover:decoration-[#1F54AE] whitespace-nowrap"
               >
                 <span>Explore Items</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -118,86 +144,105 @@ export default function LandingPage() {
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.99 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col lg:col-span-6"
-          >
-            <div className="relative h-full min-h-[280px] overflow-hidden rounded-[10px] border border-[#DCE2E6] bg-[#E8ECEF]">
-              <img
-                src={HERO_IMAGE}
-                alt="Everyday student belongings including a matte black water bottle, notebook, glasses, earbuds case, and brass keys on a sunlit university library table"
-                className="h-full w-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-          </motion.div>
+          {/* Right Seamless Open-Canvas Floating 3D Stage */}
+          <div className="relative h-[340px] w-full sm:h-[420px] lg:col-span-7 lg:h-[640px]">
+            <Suspense fallback={<div className="h-full w-full" />}>
+              <CampusLostFoundScene />
+            </Suspense>
+          </div>
+        </div>
+
+        {/* Quiet bottom editorial scroll cue */}
+        <div className="pointer-events-none mx-auto flex max-w-7xl items-center justify-between px-4 pb-4 text-[10px] font-medium tracking-[0.16em] text-[#7A8591] uppercase sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2">
+            <span className="h-3.5 w-px bg-[#C7D0D7]" aria-hidden="true" />
+            <span>Scroll</span>
+          </div>
         </div>
 
         {/* Full-width quiet summary strip below hero */}
         <div className="border-t border-[#EDF0F2] bg-[#FAFBFA]">
           <div className="mx-auto grid max-w-6xl grid-cols-3 divide-x divide-[#DCE2E6] px-4 sm:px-6 lg:px-8">
-            <div className="py-5 pr-4">
+            <div className="py-5 pr-3 sm:pr-4">
               <p className="font-display text-2xl font-semibold text-[#17212B] tabular-nums">
                 {activeLostCount}
               </p>
-              <p className="mt-0.5 text-xs text-[#66717D] sm:text-sm">Active lost reports (demo)</p>
+              <p className="mt-0.5 text-[11px] text-[#66717D] sm:text-sm">Active lost reports</p>
             </div>
-            <div className="px-4 py-5 sm:px-6">
+            <div className="px-3 py-5 sm:px-6">
               <p className="font-display text-2xl font-semibold text-[#27866A] tabular-nums">
                 {activeFoundCount}
               </p>
-              <p className="mt-0.5 text-xs text-[#66717D] sm:text-sm">Active found reports (demo)</p>
+              <p className="mt-0.5 text-[11px] text-[#66717D] sm:text-sm">Active found reports</p>
             </div>
-            <div className="py-5 pl-4 sm:pl-6">
+            <div className="py-5 pl-3 sm:pl-6">
               <p className="font-display text-2xl font-semibold text-[#2457A7] tabular-nums">
                 {returnedCount}
               </p>
-              <p className="mt-0.5 text-xs text-[#66717D] sm:text-sm">Returned examples</p>
+              <p className="mt-0.5 text-[11px] text-[#66717D] sm:text-sm">Items returned</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Recent Reports */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#DCE2E6] pb-5 sm:flex-row sm:items-end">
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-[#17212B] sm:text-3xl">
               Recent campus reports
             </h2>
             <p className="mt-1.5 text-sm text-[#66717D]">
-              Latest demonstration lost and found listings reported across ITER.
+              {recentItems.length > 0
+                ? 'Latest lost and found listings submitted across ITER.'
+                : 'No pre-loaded items. Start by submitting the first campus report.'}
             </p>
           </div>
           <Link
             to="/explore"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2457A7] hover:text-[#1B4383] whitespace-nowrap"
           >
-            <span>Browse all {items.filter((i) => i.status !== 'hidden').length} reports</span>
+            <span>Open Explore directory</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {recentItems.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <ItemCard item={item} />
-            </motion.div>
-          ))}
-        </div>
+        {recentItems.length > 0 ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {recentItems.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <ItemCard item={item} />
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            icon={PackageOpen}
+            title="No lost or found reports yet."
+            description="The directory is clear and ready for real campus reports. Sign in with a demo session to post a lost or found item."
+            action={
+              <>
+                <Link to="/report/lost" className="btn-primary min-h-[44px]">
+                  Report Lost Item
+                </Link>
+                <Link to="/report/found" className="btn-secondary min-h-[44px]">
+                  Report Found Item
+                </Link>
+              </>
+            }
+          />
+        )}
       </section>
 
-      {/* How It Works — Editorial 2x2 numbered list */}
+      {/* How It Works */}
       <section className="border-y border-[#DCE2E6] bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="max-w-xl">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-[#17212B] sm:text-3xl">
               How ITER FindIt works
@@ -238,14 +283,14 @@ export default function LandingPage() {
       </section>
 
       {/* Trust & Privacy */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-[#17212B] sm:text-3xl">
               Built around privacy and trust
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#66717D]">
-              This prototype models safe campus handovers using local demo state. It does not claim official institutional endorsement or live identity verification.
+              This prototype models safe campus handovers using local browser storage. It does not claim official institutional endorsement or live identity verification.
             </p>
             <Link
               to="/privacy"
@@ -256,7 +301,7 @@ export default function LandingPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
             {TRUST_POINTS.map(({ Icon, title, description }) => (
               <div key={title} className="card-surface p-6">
                 <Icon className="h-5 w-5 text-[#2457A7]" aria-hidden="true" />
@@ -272,25 +317,25 @@ export default function LandingPage() {
 
       {/* Closing CTA */}
       <section className="border-t border-[#DCE2E6] bg-[#17212B] text-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 py-16 sm:px-6 md:flex-row md:items-center lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div className="max-w-xl">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               Let&apos;s make lost things find their way home.
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[#C9D2DB] sm:text-[15px]">
-              Post a report in under a minute or browse active campus listings before checking the help desk.
+              Post a report in under a minute or explore listings from your phone or desktop.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center shrink-0">
             <Link
               to="/register"
-              className="inline-flex items-center justify-center rounded-lg bg-[#2457A7] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#3168BF] whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#2457A7] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#3168BF] whitespace-nowrap"
             >
               Get Started
             </Link>
             <Link
               to="/explore"
-              className="inline-flex items-center justify-center rounded-lg border border-white/25 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10 whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/25 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10 whitespace-nowrap"
             >
               Explore Reports
             </Link>

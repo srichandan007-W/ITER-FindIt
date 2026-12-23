@@ -7,7 +7,7 @@ const CLAIMS_KEY = 'claims';
 
 function loadClaims(): Claim[] {
   const stored = readStorage<Claim[] | null>(CLAIMS_KEY, null);
-  if (!stored || stored.length === 0) {
+  if (stored === null) {
     writeStorage(CLAIMS_KEY, INITIAL_CLAIMS);
     return INITIAL_CLAIMS;
   }

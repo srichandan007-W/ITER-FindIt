@@ -6,7 +6,7 @@ const NOTIF_KEY = 'notifications';
 
 function loadNotifications(): AppNotification[] {
   const stored = readStorage<AppNotification[] | null>(NOTIF_KEY, null);
-  if (!stored || stored.length === 0) {
+  if (stored === null) {
     writeStorage(NOTIF_KEY, INITIAL_NOTIFICATIONS);
     return INITIAL_NOTIFICATIONS;
   }

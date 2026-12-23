@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -34,6 +34,10 @@ export default function ReportLostPage() {
   const { user } = useAuth();
   const { createItem } = useAppData();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const paramCat = searchParams.get('category') as ItemCategory | null;
+  const defaultCategory: ItemCategory =
+    paramCat && ITEM_CATEGORIES.includes(paramCat) ? paramCat : 'Water Bottles';
   const [imageDataUrl, setImageDataUrl] = useState<string | undefined>(undefined);
 
   const {
@@ -43,7 +47,7 @@ export default function ReportLostPage() {
   } = useForm<LostItemValues>({
     resolver: zodResolver(lostItemSchema),
     defaultValues: {
-      category: 'Water Bottles',
+      category: defaultCategory,
       location: 'Library',
       dateOccurred: todayIsoDate(),
     },

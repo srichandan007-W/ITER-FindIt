@@ -6,7 +6,7 @@ const FLAGS_KEY = 'moderation_flags';
 
 function loadFlags(): ModerationFlag[] {
   const stored = readStorage<ModerationFlag[] | null>(FLAGS_KEY, null);
-  if (!stored || stored.length === 0) {
+  if (stored === null) {
     writeStorage(FLAGS_KEY, INITIAL_FLAGS);
     return INITIAL_FLAGS;
   }

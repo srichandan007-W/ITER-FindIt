@@ -14,7 +14,7 @@ export function Footer() {
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#66717D]">
               A student-focused campus lost-and-found platform built for ITER, Bhubaneswar.
-              This frontend prototype uses local demonstration data and browser storage.
+              This frontend prototype stores reports locally in your browser.
             </p>
           </div>
 
@@ -76,7 +76,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#EDF0F2] pt-6 text-xs text-[#66717D] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} ITER FindIt — Student Community Prototype, Bhubaneswar, Odisha.</p>
-          <p>Demo listings &amp; simulated verification workflows. No real personal contact details exposed.</p>
+          <p>Local browser persistence &amp; privacy-first verification. No real personal contact details exposed.</p>
         </div>
       </div>
     </footer>
