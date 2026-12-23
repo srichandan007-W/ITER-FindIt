@@ -1,30 +1,129 @@
-# ITER FindIt
+<div align="center">
 
-Campus-exclusive lost-and-found web application prototype for students at ITER, Bhubaneswar, Odisha.
+# 🔎 ITER FindIt
 
-## Features
+### Lost something? Let's FindIt.
 
-- **Public pages**: Landing page, Explore directory (keyword search, lost/found tabs, category/location/date filters, sorting, pagination, mobile filter drawer), Item Details, How It Works, Privacy Information, and custom 404.
-- **Demo Authentication**: Login and Student Registration with React Hook Form + Zod validation. Passwords are never saved to `localStorage`.
-- **Reporting Workflows**: Dedicated Report Lost and Report Found forms with drag-and-drop image previews (locally stored in browser), custody status options, and private verification questions.
-- **Simulated Matching**: Heuristic attribute matching comparing opposite reports by category, color, brand, nearby campus locations, and dates (explicitly labeled as demo scores).
-- **Ownership Claims**: Private verification answer submission, visual claim timeline, explicit demo review controls (approve, reject, cancel, confirm return).
-- **Student & Admin Consoles**: Dashboard, My Reports management, Notifications center, Profile preferences, and a local Admin Prototype console.
+**A modern, interactive lost-and-found platform designed for the ITER campus community.**
 
-## Architecture
+[🌐 Live Website](https://iter-findit.ai.studio)
 
-- `src/services/` isolates all `localStorage` persistence behind API-ready service modules (`authService`, `itemService`, `claimService`, `notificationService`, `adminService`) so they can be replaced cleanly with Flask REST API calls.
-- `src/utils/matching.ts` contains pure filtering, sorting, matching, and state-transition helpers covered by unit tests in `src/utils/matching.test.ts`.
+</div>
 
-## Scripts
+---
 
-```bash
-npm install
-npm run dev
-npm run build
-npx tsx --test src/utils/matching.test.ts
-```
+## 📖 Overview
 
-## Prototype Notice
+**ITER FindIt** is a campus-focused lost-and-found web application designed to make reporting and discovering misplaced belongings easier for students at the Institute of Technical Education and Research (ITER), Bhubaneswar.
 
-All listings, accounts, matches, notifications, and admin actions run locally in the browser with demonstration data.
+The project aims to replace scattered lost-and-found messages with a centralized, accessible, and student-friendly platform.
+
+Currently, ITER FindIt is in its **frontend development stage**, focusing on an engaging user experience, responsive design, and intuitive interactions.
+
+## ✨ Project Highlights
+
+- 🎨 Modern, responsive user interface
+- 🌐 Interactive campus-focused web experience
+- 🧊 3D-inspired visual design
+- 🔍 Lost-and-found item discovery interface
+- 📱 Mobile-friendly layouts
+- ⚡ Smooth animations and transitions
+- 🧩 Reusable frontend components
+- 🚀 Designed for future full-stack integration
+
+## 🛠️ Technology Stack
+
+The frontend is designed around:
+
+| Technology | Purpose |
+|------------|---------|
+| React | Component-based user interface |
+| JavaScript | Frontend logic and interactions |
+| Vite | Development and build tooling |
+| Tailwind CSS | Responsive styling |
+| Three.js | 3D web experiences |
+| React Three Fiber | React-based 3D rendering |
+| GSAP | Interactive animations |
+| Lucide React | Interface icons |
+
+> Note: The exact dependencies should be verified against the project's `package.json`.
+
+## 🎯 Project Vision
+
+ITER FindIt aims to provide a reliable platform where students can:
+
+1. Report lost belongings.
+2. Share information about found items.
+3. Browse campus lost-and-found reports.
+4. Discover potential matches.
+5. Verify ownership securely.
+6. Reconnect with their belongings.
+
+The long-term goal is to build a practical community platform that can genuinely help students.
+
+## 🚧 Development Status
+
+**Current Phase: Frontend Prototype**
+
+The project is being developed incrementally.
+
+### Planned Development
+
+- [x] Project concept and workflow planning
+- [x] Frontend prototype development
+- [ ] Backend API integration
+- [ ] PostgreSQL database integration
+- [ ] Secure student authentication
+- [ ] Image similarity matching
+- [ ] Ownership verification workflow
+- [ ] Notification system
+- [ ] Admin moderation
+- [ ] Campus usability testing
+
+## 🔮 Future Enhancements
+
+The planned full-stack application will introduce:
+
+- **Flask REST API** for backend operations
+- **PostgreSQL** for structured data storage
+- **Pillow and ImageHash** for image processing
+- **Smart matching** using image and item attributes
+- **Secure ownership verification**
+- **Match notifications**
+- **Administrative moderation tools**
+
+These features are part of the development roadmap and are not presented as completed functionality.
+
+## 🌐 Live Preview
+
+Explore the frontend prototype:
+
+### [🚀 Visit ITER FindIt](https://iter-findit.ai.studio)
+
+## 💡 Motivation
+
+Losing personal belongings on campus can be frustrating, especially when information is scattered across different groups and informal communication channels.
+
+ITER FindIt was conceptualized to address this problem through a centralized digital experience.
+
+The project is also an opportunity to explore modern frontend development, interactive design, and real-world product engineering.
+
+## 👨‍💻 Developer
+
+**Priyabrat Srichandan**
+
+B.Tech, Computer Science and Engineering  
+Institute of Technical Education and Research  
+Bhubaneswar, Odisha
+
+---
+
+<div align="center">
+
+### Built with curiosity, creativity, and a purpose.
+
+**Made for the ITER community. ❤️**
+
+[Visit Website](https://iter-findit.ai.studio)
+
+</div>
